@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 5 - Création dynamique d'éléments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        #formulaire {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        #champTache {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        #btnAjouter {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #btnAjouter:hover {
+            background: #218838;
+        }
+        #listeTaches {
+            list-style: none;
+            padding: 0;
+        }
+        #listeTaches li {
+            background: #f8f9fa;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        #listeTaches li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        #listeTaches li button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #listeTaches li button:hover {
+            background: #c82333;
+        }
+        .tache-date {
+            font-size: 12px;
+            color: #6c757d;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Ma liste de tâches</h2>
+        <div id="formulaire">
+            <input type="text" id="champTache" placeholder="Nouvelle tâche...">
+            <button id="btnAjouter">Ajouter</button>
+        </div>
+        <ul id="listeTaches"></ul>
+    </div>
+
+    <script>
+        const champTache = document.getElementById('champTache');
+        const btnAjouter = document.getElementById('btnAjouter');
+        const listeTaches = document.getElementById('listeTaches');
+
+        function ajouterTache() {
+            const texte = champTache.value.trim();
+            if (texte === '') return;
+
+            const li = document.createElement('li');
+            const date = new Date().toLocaleDateString();
+            li.setAttribute('data-created', date);
+
+            const span = document.createElement('span');
+            span.textContent = texte;
+
+            const dateSpan = document.createElement('span');
+            dateSpan.textContent = date;
+            dateSpan.className = 'tache-date';
+
+            const btnSupprimer = document.createElement('button');
+            btnSupprimer.textContent = 'Supprimer';
+            btnSupprimer.addEventListener('click', () => {
+                listeTaches.removeChild(li);
+            });
+
+            li.appendChild(span);
+            li.appendChild(dateSpan);
+            li.appendChild(btnSupprimer);
+
+            if (listeTaches.firstChild) {
+                listeTaches.insertBefore(li, listeTaches.firstChild);
+            } else {
+                listeTaches.appendChild(li);
+            }
+
+            champTache.value = '';
+        }
+
+        btnAjouter.addEventListener('click', ajouterTache);
+        champTache.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') ajouterTache();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Exercice 4 - classList et style</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* carte */
+#carte {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: white;
+    margin-bottom: 20px;
+}
+
+/* hover (أصفر) */
+#carte.surligne {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* mode sombre */
+#carte.sombre {
+    background-color: #000;
+    color: #fff;
+    border-color: #555;
+}
+
+/* hover حتى فـ dark mode */
+#carte.sombre.surligne {
+    background-color: #ffc107;
+    color: #000;
+}
+
+button {
+    margin: 10px 5px;
+    padding: 10px 15px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a6268;
+}
+
+.container {
+    text-align: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <div id="carte">
+        <h2>Carte interactive</h2>
+        <p>Survolez cette carte pour la mettre en évidence.</p>
+    </div>
+
+    <button id="btnSombre">Mode sombre</button>
+    <button id="btnReset">Réinitialiser</button>
+</div>
+
+<script>
+const carte = document.getElementById('carte');
+const btnSombre = document.getElementById('btnSombre');
+const btnReset = document.getElementById('btnReset');
+
+/* hover */
+carte.addEventListener('mouseenter', () => {
+    carte.classList.add('surligne');
+});
+
+carte.addEventListener('mouseleave', () => {
+    carte.classList.remove('surligne');
+});
+
+/* mode sombre */
+btnSombre.addEventListener('click', () => {
+    carte.classList.toggle('sombre');
+});
+
+/* reset */
+btnReset.addEventListener('click', () => {
+    carte.className = '';
+});
+</script>
+
+</body>
+</html>

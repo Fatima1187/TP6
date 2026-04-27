@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 1 - Manipulation innerHTML/outerHTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            margin: 10px 5px;
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #sortie {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="titre">Bienvenue sur ma page</h1>
+        <p id="intro">Ceci est le texte d'introduction.</p>
+        <button id="btnModifier">Modifier le contenu</button>
+        <button id="btnAfficher">Afficher outerHTML</button>
+        <div id="sortie"></div>
+    </div>
+
+    <script>
+        const titre = document.getElementById('titre');
+        const intro = document.getElementById('intro');
+        const btnModifier = document.getElementById('btnModifier');
+        const btnAfficher = document.getElementById('btnAfficher');
+        const sortie = document.getElementById('sortie');
+
+        btnModifier.addEventListener('click', () => {
+            titre.innerHTML = "Titre modifié par JavaScript !";
+            intro.innerHTML = "Ce texte a été injecté via <strong>innerHTML</strong>.";
+        });
+
+        btnAfficher.addEventListener('click', () => {
+            const outerHTMLValue = titre.outerHTML;
+            sortie.textContent = outerHTMLValue;
+        });
+    </script>
+</body>
+</html>

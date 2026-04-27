@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 3 - Data attributes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 12px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        li:hover {
+            transform: translateX(5px);
+        }
+        #resultat {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Liste des produits</h2>
+        <ul id="liste">
+            <li data-prix="12.50" data-stock="8" data-nb-clics="0">Stylo rouge</li>
+            <li data-prix="45.00" data-stock="0" data-nb-clics="0">Carnet premium</li>
+            <li data-prix="3.99" data-stock="25" data-nb-clics="0">Gomme</li>
+            <li data-prix="8.20" data-stock="2" data-nb-clics="0">Règle 30cm</li>
+        </ul>
+        <p id="resultat"></p>
+    </div>
+
+    <script>
+        const items = document.querySelectorAll('#liste li');
+        const resultat = document.getElementById('resultat');
+
+        function updateColor(element, stock) {
+            if (stock === 0) {
+                element.style.color = 'red';
+            } else if (stock <= 3) {
+                element.style.color = 'orange';
+            } else {
+                element.style.color = 'green';
+            }
+        }
+
+        items.forEach(item => {
+            const stock = parseInt(item.dataset.stock);
+            updateColor(item, stock);
+
+            item.addEventListener('click', () => {
+                const nom = item.textContent;
+                const prix = item.dataset.prix;
+                const stock = item.dataset.stock;
+                let nbClics = parseInt(item.dataset.nbClics);
+                
+                nbClics++;
+                item.dataset.nbClics = nbClics;
+                
+                let message = `Produit : ${nom} | Prix : ${prix}€ | Stock : ${stock} unités | Clics : ${nbClics}`;
+                if (parseInt(stock) === 0) {
+                    message += " (Rupture de stock)";
+                }
+                resultat.textContent = message;
+            });
+        });
+    </script>
+</body>
+</html>

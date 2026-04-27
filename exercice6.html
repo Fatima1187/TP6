@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 6 - Événements clavier</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        #afficheur {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+        .modifier {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 4px;
+            background: #e9ecef;
+        }
+        .modifier.actif {
+            background: #28a745;
+            color: white;
+        }
+        #historique {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        #listeHistorique {
+            list-style: none;
+            padding: 0;
+        }
+        #listeHistorique li {
+            padding: 8px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        h2, h3 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Détecteur de touches</h2>
+        <p>Appuyez sur n'importe quelle touche du clavier.</p>
+        <div id="afficheur">
+            <p>Aucune touche détenue.</p>
+        </div>
+        <div id="historique">
+            <h3>Historique des 5 dernières touches</h3>
+            <ul id="listeHistorique"></ul>
+        </div>
+    </div>
+
+    <script>
+        const afficheur = document.getElementById('afficheur');
+        const listeHistorique = document.getElementById('listeHistorique');
+        let historique = [];
+
+        function updateHistorique(touche, code) {
+            historique.unshift(`${touche} (${code})`);
+            if (historique.length > 5) historique.pop();
+            
+            listeHistorique.innerHTML = '';
+            historique.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                listeHistorique.appendChild(li);
+            });
+        }
+
+        function getBackgroundColor(key, code) {
+            if (key.length === 1 && /[a-zA-Z0-9]/.test(key)) {
+                return '#e3f2fd'; // bleu clair - alphanumérique
+            } else if (key.startsWith('F') && key.length <= 3 && !isNaN(parseInt(key[1]))) {
+                return '#d4edda'; // vert clair - fonctionnelle
+            } else if (key.includes('Arrow') || key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
+                return '#e8d5f5'; // violet clair - navigation
+            } else {
+                return '#f8d7da'; // gris clair - autres
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            e.preventDefault();
+            
+            const shiftActive = e.shiftKey;
+            const ctrlActive = e.ctrlKey;
+            const altActive = e.altKey;
+            
+            const shiftHtml = `<span class="modifier ${shiftActive ? 'actif' : ''}">Shift</span>`;
+            const ctrlHtml = `<span class="modifier ${ctrlActive ? 'actif' : ''}">Ctrl</span>`;
+            const altHtml = `<span class="modifier ${altActive ? 'actif' : ''}">Alt</span>`;
+            
+            afficheur.innerHTML = `
+                <p><strong>Touche pressée :</strong> ${e.key}</p>
+                <p><strong>Code :</strong> ${e.code}</p>
+                <p><strong>Modificateurs :</strong> ${shiftHtml} ${ctrlHtml} ${altHtml}</p>
+            `;
+            
+            afficheur.style.backgroundColor = getBackgroundColor(e.key, e.code);
+            
+            if (e.key === 'Escape') {
+                historique = [];
+                listeHistorique.innerHTML = '';
+                afficheur.innerHTML = '<p>Aucune touche détenue.</p>';
+                afficheur.style.backgroundColor = '#e3f2fd';
+            } else {
+                updateHistorique(e.key, e.code);
+            }
+        });
+    </script>
+</body>
+</html>
